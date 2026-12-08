@@ -1,4 +1,4 @@
- GNU AFFERO GENERAL PUBLIC LICENSE
+                    GNU AFFERO GENERAL PUBLIC LICENSE
                        Version 3, 19 November 2007
 
  Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
@@ -632,7 +632,6 @@ state the exclusion of warranty; and each file should have at least
 the "copyright" line and a pointer where the full text of the license
 can be found.
 
-    WebNas Enterprise — Nuvem Privada P2P Zero-Server
     Copyright (C) 2026  Marcos Lopes
 
     This program is free software: you can redistribute it and/or modify
@@ -661,4 +660,3 @@ the application.
 if any, to sign a "copyright disclaimer" for the program, if necessary.
 For more information on this, and how to apply and follow the GNU AGPL, see
 <https://www.gnu.org/licenses/>.
-
