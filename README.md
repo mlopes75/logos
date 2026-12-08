@@ -46,7 +46,7 @@ O acervo da aplicação reúne exatamente **1444 frases de reflexão** — uma e
 
 ### 📄 Licença
 
-Este projeto está sob a licença **MIT**. Consulte o ficheiro [LICENSE](LICENSE) para mais detalhes.
+This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** License. See the [LICENSE](LICENSE) file for details.
 
 ---
 
@@ -92,4 +92,4 @@ The app's collection gathers exactly **1444 reflective phrases** — a symbolic 
 
 ### 📄 License
 
-This project is licensed under the **MIT** License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** License. See the [LICENSE](LICENSE) file for details.
