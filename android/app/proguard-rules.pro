@@ -1,7 +1,0 @@
--keep class * extends androidx.room.RoomDatabase
--keep @androidx.room.Entity class *
--dontwarn androidx.room.paging.**
--keep class * extends androidx.work.Worker
--keep class * extends androidx.work.ListenableWorker
--keep class * extends androidx.work.InputMerger
--keep class androidx.work.impl.WorkDatabase_Impl { *; }
