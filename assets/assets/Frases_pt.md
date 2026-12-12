@@ -1402,3 +1402,4 @@
 1402. **Honra a delicadeza dos laços invisíveis que unem todos os seres.** Quando cuidas de ti, da tua casa e do teu próximo com retidão, toda a trama da vida responde em harmonia.
 1403. **Permanece fiel à tua essência luminosa mesmo quando o mundo parecer distraído.** A coerência mansa de um coração íntegro é uma bússola que nunca perde o norte.
 1404. **Encerra esta leitura com a certeza serena de que já carregas dentro de ti tudo o que precisas para caminhar em paz.** Respira fundo, agradece pela vida e faz deste momento um novo começo.
+1405. **Não pergunte o porquê de ser uma pessoa boa ou de bom caráter.** É a única vez que "porque sim" é válido.

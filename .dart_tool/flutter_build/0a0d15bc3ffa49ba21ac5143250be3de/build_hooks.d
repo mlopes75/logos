@@ -1,0 +1,1 @@
+ C:\\Projetos\\logos\\.dart_tool\\flutter_build\\0a0d15bc3ffa49ba21ac5143250be3de\\build_hooks_result.json:  C:\\Projetos\\logos\\.dart_tool\\package_config.json C:\\Projetos\\logos\\pubspec.yaml C:\\src\\flutter\\bin\\cache\\dart-sdk\\version c:\\projetos\\logos\\.dart_tool\\package_config.json

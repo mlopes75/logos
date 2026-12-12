@@ -1,0 +1,77 @@
+
+
+Que efeito curioso — esse som ondulante ("uuuunnnmmeellallauunnum") é o batimento acústico (efeito Doppler/interferência de fase) que acontece durante os 2 segundos de sobreposição entre o _playerA e o _playerB!
+Como as duas ondas (136,1 Hz e 136,6 Hz) estão a correr ao mesmo tempo em pontos diferentes do ciclo quando o segundo player entra, elas somam-se e anulam-se suavemente durante esses 2 segundos, criando exatamente a ressonância orgânica de uma taça tibetana sendo friccionada ou um coro de tanpura — por isso soa natural e "planejado" em vez de um corte seco.
+Se você gostou desse efeito contemplativo, pode mantê-lo exatamente assim! E, se algum dia quiser deixá-lo ainda mais suave ou espaçado, basta aumentar duracaoSegundos para 90 ou 120 (com o Timer em 88 ou 118 segundos).
+Se precisar de ajuda para subir o novo APK para o GitHub Releases, publicar a versão Web atualizada ou preparar o app para a Google Play Store, diga-me por onde quer seguir!
+
+
+
+
+
+
+
+/// Função de nível superior (top-level) para funcionar no Isolate do Android via compute()
+Uint8List _gerarOndaDroneGrave(void _) {
+  const int sampleRate = 44100;
+  const double freqBase = 136.1;
+  const double freqHarmonica = 204.15;
+  // 20 segundos exatos:
+  // 136.1 * 20 = 2722 ciclos exatos
+  // 204.15 * 20 = 4083 ciclos exatos
+  // 68.05 * 20 = 1361 ciclos exatos
+  // 0.1 * 20 = 2 ciclos exatos de respiração
+  const int numSamples = sampleRate * 20;
+
+  final ByteData buffer = ByteData(44 + numSamples * 2);
+
+  void writeString(int offset, String s) {
+    for (int i = 0; i < s.length; i++) {
+      buffer.setUint8(offset + i, s.codeUnitAt(i));
+    }
+  }
+
+  writeString(0, 'RIFF');
+  buffer.setUint32(4, 36 + numSamples * 2, Endian.little);
+  writeString(8, 'WAVE');
+  writeString(12, 'fmt ');
+  buffer.setUint32(16, 16, Endian.little);
+  buffer.setUint16(20, 1, Endian.little);
+  buffer.setUint16(22, 1, Endian.little);
+  buffer.setUint32(24, sampleRate, Endian.little);
+  buffer.setUint32(28, sampleRate * 2, Endian.little);
+  buffer.setUint16(32, 2, Endian.little);
+  buffer.setUint16(34, 16, Endian.little);
+  writeString(36, 'data');
+  buffer.setUint32(40, numSamples * 2, Endian.little);
+
+  // Micro-fade de 5ms nas pontas para eliminar 100% qualquer "clock" na emenda do Android
+  const int fadeSamples = (sampleRate * 0.005) ~/ 1;
+
+  for (int i = 0; i < numSamples; i++) {
+    final double t = i / sampleRate;
+    final double respiracao = 0.85 + 0.15 * sin(2 * pi * 0.1 * t);
+
+    // Senoides 100% puras com proporção original (soma máxima = 1.0, sem distorção!)
+    final double onda1 = sin(2 * pi * freqBase * t) * 0.65;
+    final double onda2 = sin(2 * pi * freqHarmonica * t) * 0.25;
+    final double subGrave = sin(2 * pi * (freqBase / 2) * t) * 0.10;
+
+    // Volume alto limpo (0.95) sem saturação artificial
+    double amostra = (onda1 + onda2 + subGrave) * respiracao * 0.95;
+
+    // Suavização invisível nas pontas do buffer para o player do Android não dar estalo
+    if (i < fadeSamples) {
+      amostra *= i / fadeSamples;
+    } else if (i > numSamples - fadeSamples) {
+      amostra *= (numSamples - i) / fadeSamples;
+    }
+
+    final int valorInt16 =
+    (amostra * 32767).clamp(-32768, 32767).toInt();
+
+    buffer.setInt16(44 + i * 2, valorInt16, Endian.little);
+  }
+
+  return buffer.buffer.asUint8List();
+}

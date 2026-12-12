@@ -1402,3 +1402,4 @@
 1402. **Honor the delicacy of the invisible bonds uniting all beings.** When you care for yourself, your home, and your neighbor with uprightness, the entire web of life responds in harmony.
 1403. **Remain faithful to your luminous essence even when the world seems distracted.** The gentle consistency of an upright heart is a compass that never loses north.
 1404. **Close this reading with the serene certainty that you already carry within you everything you need to walk in peace.** Breathe deeply, give thanks for life, and make this moment a new beginning.
+1405. **Don't ask why to be a good person or have good character.** It's the only time "just because" is valid.
