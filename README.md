@@ -41,4 +41,4 @@ Aplicação minimalista desenvolvida em **Flutter** e **Dart** dedicada à pausa
 
 ## 📄 Licença
 
-Este projeto está sob a licença **MIT**. Consulte o ficheiro [LICENSE](LICENSE) para mais detalhes.
+Este projeto está sob a licença **AGPL-3.0+**. Consulte o ficheiro [LICENSE](LICENSE) para mais detalhes.
