@@ -12,7 +12,7 @@ Aplicação minimalista desenvolvida em **Flutter** e **Dart** dedicada à pausa
   👉 [mlopes75.github.io/logos](https://mlopes75.github.io/logos/)
 
 * **Download APK (Android):**  
-  👉 [Transferir a última versão na secção Releases](https://github.com)
+  👉 [Transferir a última versão na secção Releases(https://github.com/mlopes75/logos/releases)
 
 * **Como instalar no Android:**
     1. Transfira o ficheiro `.apk` na página de *Releases*.
